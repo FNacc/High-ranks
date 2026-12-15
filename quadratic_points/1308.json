@@ -1,0 +1,31 @@
+{
+  "Neron_Severi_determinant": 1308,
+  "Shimura_curve": {
+    "Atkin_Lehner_quotient": "X_0^6(109) / <w_654>",
+    "transcendental_lattice": [
+      [4, -2, -2],
+      [-2, -2, 1],
+      [-2, 1, 110]
+    ],
+    "discriminant_group_generators": [
+      ["437/1308", "5/6", "73/218"]
+    ],
+    "model": {
+      "equations": ["v^2 = 576*q^6 - 1143*q^4 + 630*q^2 + 81"]
+    }
+  },
+  "quotient": {
+    "Cremona_label": "654b1",
+    "model": "y^2 + x*y + y = x^3 + x^2 - 56*x + 1145",
+    "point": "(15, 55)",
+    "map_from_Shimura": {
+      "involution": "w_2",
+      "action_on_discriminant_group": "multiplication by 655",
+      "coordinates": {
+        "x": "16*q^2 - 11",
+        "y": "8*v/3 - 8*q^2 + 5"
+      }
+    }
+  },
+  "fibration": "../fibrations/1308.jsonc"
+}

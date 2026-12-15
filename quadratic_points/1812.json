@@ -1,0 +1,31 @@
+{
+  "Neron_Severi_determinant": 1812,
+  "Shimura_curve": {
+    "Atkin_Lehner_quotient": "X_0^6(151) / <w_906>",
+    "transcendental_lattice": [
+      [-2, 0, 1],
+      [0, 4, 0],
+      [1, 0, 226]
+    ],
+    "discriminant_group_generators": [
+      ["340/453", "3/4", "227/453"]
+    ],
+    "model": {
+      "equations": ["r^2 = 432*s^6 + 441*s^4 - 306*s^2 + 9", "3*b^2 = 341775*s^6 + 919338*s^4 - 114513*s^2 + 1176 - 392*(85*s^2 + 1)*r"]
+    }
+  },
+  "quotient": {
+    "genus": 2,
+    "model": "y^2 = 432*x^6 + 441*x^4 - 306*x^2 + 9",
+    "point": "(2, 183)",
+    "map_from_Shimura": {
+      "involution": "w_2, equal to w_453 on the marked curve",
+      "action_on_discriminant_group": "multiplication by 907",
+      "coordinates": {
+        "x": "s",
+        "y": "r"
+      }
+    }
+  },
+  "fibration": "../fibrations/1812.jsonc"
+}

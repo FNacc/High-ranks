@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "high-ranks"
+type: software
+authors:
+  - given-names: Francesco
+    family-names: Naccarato
+license: MIT
+repository-code: "https://github.com/FNacc/high-ranks"

@@ -1,0 +1,7 @@
+__pycache__/
+.DS_Store
+/work/
+/outputs/
+extra/grh_bound/traces
+extra/grh_bound/interval_bins.npz
+extra/grh_bound/log_anchors.npz
