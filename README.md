@@ -14,8 +14,8 @@ Run `sh check.sh` from the root of the repository for the full suite. It needs S
 
 To check only the rational points in [statistics] and [Unusual traces](extra/unusual_traces/README.md), run `python3 -m extra.check_points`. The [verifier](extra/check_points.py) checks the curve equations and proves independence on each curve by reduction modulo primes. It also accepts individual JSON files.
 
-[Rank 19]: rank_19/README.md
-[Rank 21]: rank_21/rank21.py
+[Rank 19]: rank_19/
+[Rank 21]: rank_21/
 [statistics]: statistics/README.md
 [Extra]: extra/README.md
 [Dujella]: https://dujella.github.io/tors/generic.html
