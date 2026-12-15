@@ -1,6 +1,6 @@
 # Statistics
 
-The curve files contain 98 curves with 31 independent points and 6 curves with 32 independent points, which I found by running Mestre–Nagao-based searches on elliptic fibrations of various K3 surfaces. These include X2820, as well as K3 surfaces discovered by others, such as X1152.
+The curve files contain 99 curves with 31 independent points and 6 curves with 32 independent points, which I found by running Mestre–Nagao-based searches on elliptic fibrations of various K3 surfaces. These include X2820, as well as K3 surfaces discovered by others, such as X1152.
 - Rank 31 from [X2820](rank31_2820.json), [X1152](rank31_1152.json), and [other K3 surfaces](rank31_other.json).
 - [Six curves of rank at least 32 from X2820](rank32_2820.json).
 
