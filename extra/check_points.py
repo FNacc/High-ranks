@@ -18,11 +18,89 @@ from fractions import Fraction
 from math import isqrt, prod
 from pathlib import Path
 
-from rank_19.verify import order, prime, reduction_row, row_rank
-
-
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def prime(n):
+    return n > 1 and all(n % d for d in range(2, isqrt(n) + 1))
+
+
 PRIMES = tuple(p for p in range(5, 5000) if prime(p))
+
+
+def order(a, b, p):
+    require(p > 3 and prime(p), f"Invalid reduction prime {p}")
+    require((4 * a**3 + 27 * b**2) % p, f"Bad reduction at {p}")
+    squares = {y * y % p for y in range(1, p)}
+    values = [(x**3 + a * x + b) % p for x in range(p)]
+    return 1 + values.count(0) + 2 * sum(v in squares for v in values)
+
+
+def add(point, other, a, p):
+    if point is None:
+        return other
+    if other is None:
+        return point
+    x, y = point
+    u, v = other
+    if x == u:
+        if (y + v) % p == 0:
+            return None
+        m = (3 * x * x + a) * pow(2 * y, -1, p) % p
+    else:
+        m = (v - y) * pow(u - x, -1, p) % p
+    r = (m * m - x - u) % p
+    return r, (m * (x - r) - y) % p
+
+
+def multiple(n, point, a, p):
+    total = None
+    while n:
+        if n % 2:
+            total = add(total, point, a, p)
+        point = add(point, point, a, p)
+        n //= 2
+    return total
+
+
+def reduction_row(a, b, sections, ell, p):
+    a, b = a % p, b % p
+    n = order(a, b, p)
+    require(n % ell == 0 and n % (ell * ell), f"Unexpected group order at {p}")
+    images = []
+    for x, y, z in sections:
+        inv = pow(z, -1, p)
+        point = x * inv**2 % p, y * inv**3 % p
+        require((point[1]**2 - point[0]**3 - a * point[0] - b) % p == 0,
+                f"Invalid point at {p}")
+        images.append(multiple(n // ell, point, a, p))
+    generator = next((point for point in images if point is not None), None)
+    if generator is None:
+        return [0] * len(sections)
+    logs = {multiple(i, generator, a, p): i for i in range(ell)}
+    require(len(logs) == ell and multiple(ell, generator, a, p) is None,
+            f"Invalid subgroup generator at {p}")
+    return [logs[point] for point in images]
+
+
+def row_rank(rows, ell):
+    pivots = {}
+    for row in rows:
+        for j in range(len(row)):
+            coefficient = row[j]
+            if not coefficient:
+                continue
+            if j not in pivots:
+                inverse = pow(coefficient, -1, ell)
+                pivots[j] = [x * inverse % ell for x in row]
+                break
+            row = [(x - coefficient * y) % ell for x, y in zip(row, pivots[j])]
+    return len(pivots)
 
 
 def short_model(record):

@@ -10,10 +10,9 @@ check_392_478.py checks the other two graphs.
 In Sage, use sage_family(degree) for the curve and its 19 sections over Q(t).
 """
 
-if __package__:
-    from .verify import read_families, read_model, verify
-else:
-    from verify import read_families, read_model, verify
+from importlib import import_module
+
+rank19 = import_module(".19_over_Q_t", __package__) if __package__ else import_module("19_over_Q_t")
 
 
 # Each graph gives the numerator and denominator of z, with coefficients
@@ -82,33 +81,15 @@ SOURCES = {
 
 
 def sage_family(degree):
-    from sage.all import EllipticCurve, PolynomialRing, QQ
-
-    a, b, sections = family(degree)
-    ring = PolynomialRing(QQ, "t")
-    field = ring.fraction_field()
-    curve = EllipticCurve(field, [ring(a), ring(b)])
-    points = []
-    for x, y, z in sections:
-        x, y, z = map(ring, (x, y, z))
-        points.append(curve(field(x) / z**2, field(y) / z**3))
-    return curve, points
-
-
-def _row(degree):
-    row = next((row for row in read_families() if row["j_degree"] == degree), None)
-    if row is None:
-        raise ValueError(f"No family with j degree {degree}")
-    return row
+    return rank19.family(degree)
 
 
 def family(degree):
     """Coefficients of A, B and the sections (X, Y, Z) as integer lists."""
-    return read_model(_row(degree))
+    return rank19.FAMILIES[degree]
 
 
 def certify(degree):
-    """Run the independence certificate of verify.py for one family."""
-    rank = verify(_row(degree))
+    rank = rank19.verify(degree)
     print(f"Degree {degree}: {rank} independent sections over Q(t)", flush=True)
     return rank
